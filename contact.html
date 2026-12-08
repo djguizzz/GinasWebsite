@@ -16,7 +16,40 @@
 <body class="contact-page">
 
   <!-- ================= HEADER / NAVBAR ================= -->
+<header class="site-header">
+    <div class="container nav-container">
 
+      <!-- Logo: clicking it goes back to the Home page -->
+      <a href="index.html" class="brand-logo">
+        <img src="Images/Gina%27s%20logo.jpg" alt="Gina's Photo &amp; Video Services">
+      </a>
+
+      <!-- Navigation links (the "active" class highlights the current page) -->
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <a href="services.html" class="btn btn-primary nav-cta">Explore Services</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Light / Dark mode button (handled in script.js) -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+          <span class="theme-icon" id="themeIcon">&#9790;</span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+
+        <!-- Hamburger button: opens/closes the menu on phones (handled in script.js) -->
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
 
   <!-- ================= MAIN CONTENT ================= -->
   <main>
