@@ -14,15 +14,357 @@
 <body class="services-page">
 
   <!-- ================= HEADER / NAVBAR ================= -->
- 
+ <header class="site-header">
+    <div class="container nav-container">
+
+      <!-- Logo: clicking it goes back to the Home page -->
+      <a href="index.html" class="brand-logo">
+        <img src="Images/Gina%27s%20logo.jpg" alt="Gina's Photo &amp; Video Services">
+      </a>
+
+      <!-- Navigation links (the "active" class highlights the current page) -->
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" class="active">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary nav-cta">Book a Session</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Light / Dark mode button -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+          <span class="theme-icon" id="themeIcon">&#9790;</span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+
+        <!-- Hamburger button: opens/closes the menu on phones -->
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
 
   <!-- ================= MAIN CONTENT ================= -->
   <main>
-   
+  
+    <!-- ===== HERO: title and intro on the left, photo on the right ===== -->
+    <section class="services-hero">
+      <div class="container services-hero-grid">
+
+        <div class="hero-content">
+          <!-- Small label above the title -->
+          <div class="editorial-meta">
+            <span class="meta-issue">SERVICES &bull; ILOILO CITY</span>
+            <span class="meta-line"></span>
+          </div>
+
+          <h1>Services &amp; <em>Packages.</em></h1>
+          <p class="hero-copy">From once-in-a-lifetime celebrations to the everyday essentials, we help you keep every moment and make every image count.</p>
+
+          <!-- #our-services scrolls down to the services list -->
+          <a href="#our-services" class="btn btn-primary">Explore our services</a>
+        </div>
+
+        <!-- Hero photo x-->
+        <div class="services-hero-photo">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Wedding couple celebrating outdoors">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES: filter, sort and cards ===== -->
+    <section class="services-section" id="our-services">
+      <div class="container">
+
+        <!-- Section title and toolbar -->
+        <div class="services-toolbar-head">
+          <span class="eyebrow">How we can help</span>
+          <h2>Made for your moments</h2>
+          <p class="services-subhint">Choose a service or tell us what you have in mind. Click a card to see details and inquire.</p>
+
+          <div class="services-controls-bar">
+            <!-- Filter buttons: data-filter matches data-category on each card -->
+            <div class="service-filters" role="group" aria-label="Filter services">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="events">Events</button>
+              <button type="button" class="filter-btn" data-filter="studio">Portrait &amp; ID</button>
+              <button type="button" class="filter-btn" data-filter="editing">Editing</button>
+              <button type="button" class="filter-btn" data-filter="printing">Printing</button>
+            </div>
+
+            <!-- Sort dropdown (sr-only label is hidden visually but read by screen readers) -->
+            <label for="serviceSort" class="sr-only">Sort services</label>
+            <select id="serviceSort" class="service-sort-select">
+              <option value="default">Sort: Featured</option>
+              <option value="az">Name: A &ndash; Z</option>
+              <option value="za">Name: Z &ndash; A</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid of service cards. Each card holds its own details in data- attributes,
+             data-category = which filter it belongs to
+             data-samples  = image links for the pop-up, separated by commas -->
+        <div class="service-grid" id="serviceGrid">
+
+          <!-- 01: Event Photography &amp; Videography -->
+          <article class="service-card" data-category="events" data-title="Event Photography &amp; Videography" data-desc="From corporate programs to family reunions, we cover the moments as they happen so you can enjoy the event and relive it later." data-samples="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Event Photography &amp; Videography">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Guests celebrating together at an event" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">01</span>
+                  <span class="service-tag">Events</span>
+                </div>
+                <h3>Event Photography &amp; Videography</h3>
+                <p>Relive the highlights, candid moments, and details that make your event yours.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 02: Wedding Coverage -->
+          <article class="service-card" data-category="events" data-title="Wedding Coverage" data-desc="Coverage from preparations to the reception, with attention to both the small details and the big moments of your wedding day." data-samples="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Wedding Coverage">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Wedding couple celebrating outdoors" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">02</span>
+                  <span class="service-tag">Events</span>
+                </div>
+                <h3>Wedding Coverage</h3>
+                <p>Thoughtful photo and video coverage of your celebration, from meaningful details to the big moments.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 03: Birthday &amp; Debut Coverage -->
+          <article class="service-card" data-category="events" data-title="Birthday &amp; Debut Coverage" data-desc="Photo and video coverage for birthdays and debuts, capturing the program, the guests, and the celebrant's big moments." data-samples="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Birthday &amp; Debut Coverage">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Colorful birthday celebration decorations" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">03</span>
+                  <span class="service-tag">Events</span>
+                </div>
+                <h3>Birthday &amp; Debut Coverage</h3>
+                <p>Keep the energy, people, and once-in-a-lifetime memories of your special day.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 04: Graduation Photography -->
+          <article class="service-card" data-category="events" data-title="Graduation Photography" data-desc="Portraits and group photos to mark the milestone with the people who supported you." data-samples="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Graduation Photography">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Graduates celebrating their achievement" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">04</span>
+                  <span class="service-tag">Events</span>
+                </div>
+                <h3>Graduation Photography</h3>
+                <p>Celebrate your achievement with portraits and keepsake photos with family and friends.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 05: Portrait &amp; Studio Photography -->
+          <article class="service-card" data-category="studio" data-title="Portrait &amp; Studio Photography" data-desc="Individual, couple, family, and group portrait sessions in our studio at Brgy. Rizal, La Paz." data-samples="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Portrait &amp; Studio Photography">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Studio portrait of a woman" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">05</span>
+                  <span class="service-tag">Portrait & ID</span>
+                </div>
+                <h3>Portrait &amp; Studio Photography</h3>
+                <p>Individual, family, and other portrait sessions in a comfortable studio setting.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 06: Photo &amp; Video Editing -->
+          <article class="service-card" data-category="editing" data-title="Photo &amp; Video Editing" data-desc="Retouching, color correction, and video editing to give your photos and footage a polished finish." data-samples="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Photo &amp; Video Editing">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Creative editing workspace with a laptop" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">06</span>
+                  <span class="service-tag">Editing</span>
+                </div>
+                <h3>Photo &amp; Video Editing</h3>
+                <p>Give your photos and footage a polished finish with editing tailored to your needs.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 07: Photo Printing -->
+          <article class="service-card" data-category="printing" data-title="Photo Printing" data-desc="Print your favorite digital images as keepsakes in the size you need." data-samples="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Photo Printing">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Camera ready to capture a photograph" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">07</span>
+                  <span class="service-tag">Printing</span>
+                </div>
+                <h3>Photo Printing</h3>
+                <p>Turn your favorite digital images into printed keepsakes in the size you need.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 08: ID Pictures -->
+          <article class="service-card" data-category="studio" data-title="ID Pictures" data-desc="ID photos prepared to match your document or application requirements." data-samples="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: ID Pictures">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Head-and-shoulders portrait suitable for an ID photo" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">08</span>
+                  <span class="service-tag">Portrait & ID</span>
+                </div>
+                <h3>ID Pictures</h3>
+                <p>Get ID photos prepared for your document or application requirements.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 09: Funeral Photography -->
+          <article class="service-card" data-category="events" data-title="Funeral Photography" data-desc="Respectful, discreet documentation of a gathering held to honor and remember a loved one." data-samples="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Funeral Photography">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="White flowers arranged in a peaceful setting" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">09</span>
+                  <span class="service-tag">Events</span>
+                </div>
+                <h3>Funeral Photography</h3>
+                <p>Respectful documentation of a gathering to honor and remember a loved one.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 10: Photo Copying &amp; Printing -->
+          <article class="service-card" data-category="printing" data-title="Photo Copying &amp; Printing" data-desc="Copy and print documents and photos for everyday personal needs." data-samples="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&amp;fit=crop&amp;w=520&amp;q=80" tabindex="0" role="button" aria-label="View details: Photo Copying &amp; Printing">
+            <div class="service-img-wrap">
+              <img class="service-image" src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&amp;fit=crop&amp;w=520&amp;q=80" alt="Printed pages and stationery on a desk" loading="lazy" decoding="async">
+            </div>
+            <div class="service-content">
+              <div>
+                <div class="service-top">
+                  <span class="service-number">10</span>
+                  <span class="service-tag">Printing</span>
+                </div>
+                <h3>Photo Copying &amp; Printing</h3>
+                <p>Copy and print documents and photos for everyday personal needs.</p>
+              </div>
+              <span class="card-inspect-hint">View details &rarr;</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PACKAGES: fixed and custom options ===== -->
+    <section class="packages-section">
+      <div class="container packages-layout">
+
+        <!-- Left: intro text and quotation button -->
+        <div class="packages-intro">
+          <span class="eyebrow">Flexible options</span>
+          <h2>A package that works for you</h2>
+          <p>Every occasion and project is different. Choose a ready-made package or let us tailor one around the coverage and services you need.</p>
+          <!-- Prices are not public, so visitors are sent to the Contact page -->
+          <p class="pricing-note">Packages are available in fixed and customizable options. Pricing is provided by quotation&mdash;contact us with your requirements for details.</p>
+          <a href="contact.html" class="btn btn-primary">Request a quotation</a>
+        </div>
+
+        <!-- Right: the two package types -->
+        <div class="package-options">
+          <article class="package-card">
+            <div>
+              <span class="package-label">Ready to choose</span>
+              <h3>Fixed Packages</h3>
+              <p>Explore a set package for your occasion and tell us which option you&rsquo;re interested in.</p>
+            </div>
+            <a href="contact.html" class="editorial-link">Ask about fixed packages &rarr;</a>
+          </article>
+          <article class="package-card package-card-featured">
+            <div>
+              <span class="package-label">Made around you</span>
+              <h3>Custom Packages</h3>
+              <p>Share your event, preferred services, and coverage needs so we can suggest a tailored option.</p>
+            </div>
+            <a href="contact.html" class="editorial-link">Build a custom package &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ================= SERVICE DETAIL MODAL ================= -->
-  
+  <div class="service-modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="service-modal-backdrop" data-close-modal></div>
+    <div class="service-modal-dialog">
+      <button type="button" class="modal-close-btn" data-close-modal aria-label="Close details">&times;</button>
+
+      <div class="modal-header">
+        <span class="eyebrow" id="modalNumber">Service</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+      </div>
+
+      <!-- Sample photos -->
+      <div class="modal-samples-wrap">
+        <span class="modal-section-label">Sample photos</span>
+        <div class="modal-samples-grid" id="modalSamples"></div>
+      </div>
+
+      <!-- Quick inquiry buttons -->
+      <div class="modal-inquire-box">
+        <p class="modal-inquire-note">Interested? Message us for availability and a quotation.</p>
+        <div class="modal-app-links">
+          <a class="app-link-btn" href="https://www.facebook.com/search/top?q=Gina%27s%20Photo%20%26%20Video%20Services" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <!-- TODO: replace https://m.me/ with the shop's real page link -->
+          <a class="app-link-btn" href="https://m.me/" target="_blank" rel="noopener noreferrer">Messenger</a>
+          <!-- mailto link; services.js adds the service name to the subject -->
+          <a class="app-link-btn" id="modalMail" href="mailto:gina.photovidservices@gmail.com">Gmail</a>
+          <a class="app-link-btn" href="tel:09303239145">Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= FOOTER ================= -->
   
