@@ -49,9 +49,10 @@
       </div>
     </div>
   </header>
-
+  <!--  -->
   <!-- ================= MAIN CONTENT ================= -->
   <main>
+    <!-- ================= EDITORIAL ABOUT HERO WITH CLEAN PHOTO ================= -->
     <section class="about-hero" id="aboutHero">
       <div class="container about-hero-grid">
         <div class="about-hero-text">
@@ -78,6 +79,7 @@
           </div>
         </div>
 
+        <!-- Clean Editorial Photo (No Frame/No Caption) -->
         <div class="about-hero-photo hero-item" style="--i:2" id="heroPhoto">
           <img src="Images/about-hero.jpg" alt="A professional camera ready to capture an event"
             onerror="this.src='Images/example2-hd-upscale.jpg';">
@@ -85,6 +87,7 @@
       </div>
     </section>
 
+    <!-- ================= OUR STORY ================= -->
     <section class="about-story" id="our-story">
       <div class="container">
         <div class="about-story-grid">
@@ -108,6 +111,7 @@
           </div>
         </div>
 
+        <!-- Architectural Quick Fatcs Bar -->
         <ul class="about-facts reveal" aria-label="Quick facts about the business">
           <li>
             <span class="about-fact-number" id="factYears">37+</span>
@@ -122,6 +126,57 @@
             <span class="about-fact-label">Owned &amp; Operated</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ================= WHO WE SERVE ================= -->
+    <section>
+      <span class="about-serve-watermark" id="serveWatermark" aria-hidden="true">Iloilo City</span>
+
+      <div class="container about-serve-inner">
+      <div class="about-serve-head reveal">
+        <div>
+          <span class="eyebrow">02 &mdash; Who We Serve</span>
+          <h2>Everyone with a moment worth keeping</h2>
+        </div>
+
+        <!-- Interactive Tabs -->
+        <div class="about-tabs" role="tablist" aria-label="Who we serve">
+          <button class="about-tab active" role="tab" id="tab-clients" aria-selected="true" aria-controls="panel-clients">Our Clients</button>
+          <botton class="about-tab" role="tab" id="tab-events" aria-selected="false" aria-controls="panel-events" tabindex="-1">Events We Cover</botton>
+        </div>
+      </div>
+
+        <!-- Panel 1: Clients -->
+        <div class="about-tabpanel active" id="panel-clients" role="tabpanel" aria-labelledby="tab-clients">
+          <ul class="about-tiles">
+            <li><span class="about-tile-num">01</span><span class="about-tile-name">Individuals</span></li>
+            <li><span class="about-tile-num">02</span><span class="about-tile-name">Families</span></li>
+            <li><span class="about-tile-num">03</span><span class="about-tile-name">Couples</span></li>
+            <li><span class="about-tile-num">04</span><span class="about-tile-name">Students</span></li>
+            <li><span class="about-tile-num">05</span><span class="about-tile-name">Schools &amp; Educational Institutions</span></li>
+            <li><span class="about-tile-num">06</span><span class="about-tile-name">Businesses</span></li>
+            <li><span class="about-tile-num">07</span><span class="about-tile-name">Event Organizers</span></li>
+          </ul>
+        </div>
+
+        <!-- Panel 2: Events -->
+        <div class="about-tabpanel" id="panel-events" role="tabpanel" aria-labelledby="tab-events">
+          <ul class="about-tiles">
+            <li><span class="about-tile-num">01</span><span class="about-tile-name">Weddings</span></li>
+            <li><span class="about-tile-num">02</span><span class="about-tile-name">Birthdays</span></li>
+            <li><span class="about-tile-num">03</span><span class="about-tile-name">Debuts</span></li>
+            <li><span class="about-tile-num">04</span><span class="about-tile-name">Graduations</span></li>
+            <li><span class="about-tile-num">05</span><span class="about-tile-name">School Events</span></li>
+            <li><span class="about-tile-num">06</span><span class="about-tile-name">Corporate Events</span></li>
+            <li><span class="about-tile-num">07</span><span class="about-tile-name">Family Gatherings</span></li>
+          </ul>
+        </div>
+
+        <p>
+          <span class="about-pin" aria-hidden="true"></span>
+          Our service area is <strong>within Iloilo City</strong>.
+        </p>
       </div>
     </section>
 
