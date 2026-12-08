@@ -53,26 +53,31 @@
   <!-- ================= MAIN CONTENT ================= -->
   <main>
     <!-- ================= EDITORIAL ABOUT HERO WITH CLEAN PHOTO ================= -->
+    <!-- Hero section, the first thing visitors see. -->
     <section class="about-hero" id="aboutHero">
       <div class="container about-hero-grid">
         <div class="about-hero-text">
+          <!-- Small label above the heading, the i value sets the order of the fade-in animation. -->
           <div class="editorial-meta hero-item" style="--i:0">
             <span class="meta-issue">OUR HERITAGE &bull; SINCE 1989 &bull; ILOILO CITY</span>
             <span class="meta-line"></span>
           </div>
 
           <p class="about-script hero-item" style="--i:1">About US</p>
+          <!-- Main heading of the page -->
           <h1 class="hero-item" style="--i:2">
             More Than Photography.<br>
             <em>It's About Stories.</em>
           </h1>
 
           <p class="about-hero-desc hero-item" style="--i:3">
+            <!-- The id on the span lets JS update the years count automatically. -->
             At Gina's Photo &amp; Video Services, we turn moments into timeless memories. With over 
             <span id="yearsCount">37</span> years of experience, we are dedicated to capturing life's 
             most beautiful chapters with passion, creativity, and care.
           </p>
 
+          <!-- Buttons that jump to the story section or go the Services page. -->
           <div class="editorial-actions hero-item" style="--i:4">
             <a href="#our-story" class="btn btn-primary">Read Our Story &darr;</a>
             <a href="services.html" class="btn btn-editorial-outline">View Services</a>
@@ -80,6 +85,7 @@
         </div>
 
         <!-- Clean Editorial Photo (No Frame/No Caption) -->
+        <!-- Hero photo, onerror loads a backup image if this one fails. -->
         <div class="about-hero-photo hero-item" style="--i:2" id="heroPhoto">
           <img src="Images/about-hero.jpg" alt="A professional camera ready to capture an event"
             onerror="this.src='Images/example2-hd-upscale.jpg';">
@@ -88,9 +94,11 @@
     </section>
 
     <!-- ================= OUR STORY ================= -->
+    <!-- Our story section, the id is what the Read Our Story button scrolls to. -->
     <section class="about-story" id="our-story">
       <div class="container">
         <div class="about-story-grid">
+          <!-- The reveal class maked this fade in when you scroll to it. -->
           <div class="reveal">
             <span class="eyebrow">01&mdash; Our Story</span>
             <h2>A family business, built one memory at a time</h2>
@@ -112,6 +120,7 @@
         </div>
 
         <!-- Architectural Quick Fatcs Bar -->
+        <!-- Quick facts bar so visitors can scan the key info fast. -->
         <ul class="about-facts reveal" aria-label="Quick facts about the business">
           <li>
             <span class="about-fact-number" id="factYears">37+</span>
@@ -141,6 +150,7 @@
         </div>
 
         <!-- Interactive Tabs -->
+        <!-- Tab buttons, Js switches between the Clients and Events panels. -->
         <div class="about-tabs" role="tablist" aria-label="Who we serve">
           <button class="about-tab active" role="tab" id="tab-clients" aria-selected="true" aria-controls="panel-clients">Our Clients</button>
           <botton class="about-tab" role="tab" id="tab-events" aria-selected="false" aria-controls="panel-events" tabindex="-1">Events We Cover</botton>
@@ -148,6 +158,7 @@
       </div>
 
         <!-- Panel 1: Clients -->
+        <!-- Clients panel, only the one with the active class is shown. -->
         <div class="about-tabpanel active" id="panel-clients" role="tabpanel" aria-labelledby="tab-clients">
           <ul class="about-tiles">
             <li><span class="about-tile-num">01</span><span class="about-tile-name">Individuals</span></li>
@@ -161,6 +172,7 @@
         </div>
 
         <!-- Panel 2: Events -->
+        <!-- Events panel, hidden until its tab is clicked. -->
         <div class="about-tabpanel" id="panel-events" role="tabpanel" aria-labelledby="tab-events">
           <ul class="about-tiles">
             <li><span class="about-tile-num">01</span><span class="about-tile-name">Weddings</span></li>
@@ -173,6 +185,7 @@
           </ul>
         </div>
 
+        <!-- Note that we only cover Iloilo City. -->
         <p>
           <span class="about-pin" aria-hidden="true"></span>
           Our service area is <strong>within Iloilo City</strong>.
@@ -191,10 +204,12 @@
           <a href="contact.html" class="editorial=link">Request a Quotation &rarr;</a>
         </div>
 
+        <!-- Two cards side by side, they stack on mobile. -->
         <div class="about-visit-grid">
           <!-- Left: How booking works -->
           <div class="about-visit-card reveal">
             <h3>Booking Information</h3>
+            <!-- Description list, dt is the label and dd is the info. -->
             <dl>
               <dt>Appointments</dt>
               <dd>We accept both appointments and walk-ins. Advance booking depends on our availability.</dd>
@@ -217,10 +232,12 @@
               <dd>9:00 AM &ndash; 5:00 PM</dd>
               <dt>Call or Text</dt>
               <dd>
+                <!-- tel: links so numbers can be tapped to call on mobile. -->
                 <a href="tel:09303239145">0930 323 9145</a>
                 <a href="tel:09483277158">0948 327 7158</a>
               </dd>
               <dt>Email</dt>
+              <!-- mailto: link opens the visitor's email app. -->
               <dd>
                 <a href="mailto:gina.photovidservices@gmail.com">gina.photovidservices@gmail.com</a>
               </dd>
