@@ -297,172 +297,116 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ================= 5. SERVICES PAGE: FILTER, SORT & DETAIL MODAL ================= */
-  const serviceGrid = document.getElementById('serviceGrid');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const serviceSort = document.getElementById('serviceSort');
-  const serviceModal = document.getElementById('serviceModal');
+const serviceGrid = document.getElementById('serviceGrid');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const serviceSort = document.getElementById('serviceSort');
+const serviceModal = document.getElementById('serviceModal');
 
-  if (serviceGrid) {
-    const cards = Array.from(serviceGrid.querySelectorAll('.service-card'));
+if (serviceGrid) {
+  const cards = Array.from(serviceGrid.querySelectorAll('.service-card'));
+  cards.forEach((card, idx) => card.setAttribute('data-index', String(idx)));
 
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const selected = btn.getAttribute('data-filter');
-        cards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          if (selected === 'all' || category === selected) {
-            card.classList.remove('is-hidden');
-          } else {
-            card.classList.add('is-hidden');
-          }
-        });
-      });
-    });
-
-    if (serviceSort) {
-      serviceSort.addEventListener('change', () => {
-        const mode = serviceSort.value;
-        const sorted = [...cards].sort((a, b) => {
-          if (mode === 'az') {
-            return a.querySelector('h3').textContent.trim().localeCompare(b.querySelector('h3').textContent.trim());
-          }
-          if (mode === 'za') {
-            return b.querySelector('h3').textContent.trim().localeCompare(a.querySelector('h3').textContent.trim());
-          }
-          return Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
-        });
-
-        sorted.forEach((card) => serviceGrid.appendChild(card));
-      });
-    }
-
-    const serviceDetails = {
-      'event-coverage': {
-        num: 'SERVICE 01 • EVENTS',
-        title: 'Event Photography & Videography',
-        desc: 'Complete photo and video coverage for reunions, anniversaries, corporate gatherings, and community events across Iloilo City. We capture both key program highlights and natural candid moments.',
-        samples: [        'images/gallery/service-event.jpg']
-      },
-      'wedding-coverage': {
-        num: 'SERVICE 02 • WEDDINGS',
-        title: 'Wedding Coverage',
-        desc: 'Full-day wedding photography and cinematic highlight films—from pre-ceremony preparations and church vows to reception portraits and family group photos.',
-        samples: [        'images/gallery/service-wedding.jpg']
-      },
-      'birthday-debut': {
-        num: 'SERVICE 03 • CELEBRATIONS',
-        title: 'Birthday & Debut Coverage',
-        desc: 'Vibrant coverage for 18th debuts, kids’ parties, and milestone birthdays—including pre-debut portrait sessions, program highlights, and edited keepsake albums.',
-        samples: [        'images/gallery/service-birthday.jpg']
-      },
-      'graduation-photo': {
-        num: 'SERVICE 04 • ACADEMIC MILESTONES',
-        title: 'Graduation Photography',
-        desc: 'Studio toga portraits, creative graduation shoots, and family milestone photos—delivered with crisp lighting, retouching, and framing options.',
-        samples: [        'images/gallery/service-graduation.jpg']
-      },
-      'portrait-studio': {
-        num: 'SERVICE 05 • STUDIO & ON-SITE',
-        title: 'Portrait & Studio Photography',
-        desc: 'Comfortable indoor studio sessions in La Paz or on-location shoots for solo portraits, couples, maternity, and extended family reunions.',
-        samples: [        'images/gallery/service-portrait.jpg']
-      },
-      'photo-video-editing': {
-        num: 'SERVICE 06 • POST-PRODUCTION',
-        title: 'Photo & Video Editing',
-        desc: 'Color grading, skin retouching, old photo restoration, and same-day or post-event video highlight editing tailored to your footage.',
-        samples: [        'images/gallery/service-editing.jpg']
-      },
-      'photo-printing': {
-        num: 'SERVICE 07 • ARCHIVAL PRINTS',
-        title: 'Photo Printing',
-        desc: 'High-resolution prints in wallet, 3R, 4R, 5R, 8R, and large wall-frame sizes printed on durable, fade-resistant photo paper.',
-        samples: [        'images/gallery/service-printing.jpg']
-      },
-      'id-pictures': {
-        num: 'SERVICE 08 • EXPRESS STUDIO',
-        title: 'ID Pictures',
-        desc: 'Fast, compliant 1x1, 2x2, passport, PRC, civil service, and school/company ID photos with neat formal attire overlays if needed.',
-        samples: [        'images/gallery/service-id.jpg']
-      },
-      'funeral-photography': {
-        num: 'SERVICE 09 • MEMORIAL DOCUMENTATION',
-        title: 'Funeral Photography',
-        desc: 'Discreet, respectful photography and memorial tribute documentation to honor and preserve memories with loved ones.',
-        samples: [        'images/gallery/service-funeral.jpg']
-      },
-      'copying-printing': {
-        num: 'SERVICE 10 • EVERYDAY ESSENTIALS',
-        title: 'Photo Copying & Printing',
-        desc: 'Walk-in document photocopying, scanning, and everyday photo/document printing services at our Brgy. Rizal, La Paz studio.',
-        samples: [        'images/gallery/service-copying.jpg']
-      }
-    };
-
-    const modalNumber = document.getElementById('modalNumber');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDescription = document.getElementById('modalDescription');
-    const modalSamples = document.getElementById('modalSamples');
-    const modalGmailLink = document.getElementById('modalGmailLink');
-    const closeModalBtn = document.getElementById('closeServiceModal');
-    const modalBackdrop = document.getElementById('modalBackdrop');
-
-    function openServiceModal(key) {
-      const data = serviceDetails[key];
-      if (!data || !serviceModal) return;
-
-      if (modalNumber) modalNumber.textContent = data.num;
-      if (modalTitle) modalTitle.textContent = data.title;
-      if (modalDescription) modalDescription.textContent = data.desc;
-
-      if (modalSamples) {
-        modalSamples.innerHTML = data.samples
-          .map((src, i) => `<img src="${src}" alt="${data.title} sample ${i + 1}" loading="lazy">`)
-          .join('');
-      }
-
-      if (modalGmailLink) {
-        const subject = encodeURIComponent(`Service Inquiry: ${data.title}`);
-        const body = encodeURIComponent(`Hello Gina's Photo & Video Services,\n\nI would like to inquire about your ${data.title} rates and availability.\n\nThank you!`);
-        modalGmailLink.href = `mailto:gina.photovidservices@gmail.com?subject=${subject}&body=${body}`;
-      }
-
-      serviceModal.classList.add('is-open');
-      serviceModal.style.display = 'flex';
-      serviceModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeServiceModal() {
-      if (!serviceModal) return;
-      serviceModal.classList.remove('is-open');
-      serviceModal.style.display = 'none';
-      serviceModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    cards.forEach((card) => {
-      card.addEventListener('click', () => openServiceModal(card.getAttribute('data-service')));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openServiceModal(card.getAttribute('data-service'));
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const selected = btn.getAttribute('data-filter');
+      cards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        if (selected === 'all' || category === selected) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
         }
       });
     });
+  });
 
-    if (closeModalBtn) closeModalBtn.addEventListener('click', closeServiceModal);
-    if (modalBackdrop) modalBackdrop.addEventListener('click', closeServiceModal);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && serviceModal && serviceModal.classList.contains('is-open')) {
-        closeServiceModal();
-      }
+  if (serviceSort) {
+    serviceSort.addEventListener('change', () => {
+      const mode = serviceSort.value;
+      const sorted = [...cards].sort((a, b) => {
+        if (mode === 'az') {
+          return a.querySelector('h3').textContent.trim().localeCompare(b.querySelector('h3').textContent.trim());
+        }
+        if (mode === 'za') {
+          return b.querySelector('h3').textContent.trim().localeCompare(a.querySelector('h3').textContent.trim());
+        }
+        return Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
+      });
+      sorted.forEach((card) => serviceGrid.appendChild(card));
     });
   }
+
+  const modalNumber = document.getElementById('modalNumber');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalSamples = document.getElementById('modalSamples');
+  const modalMail = document.getElementById('modalMail');
+  const closeTriggers = serviceModal ? serviceModal.querySelectorAll('[data-close-modal]') : [];
+
+  function openServiceModal(card) {
+    if (!card || !serviceModal) return;
+
+    const numEl = card.querySelector('.service-number');
+    const tagEl = card.querySelector('.service-tag');
+    const title = card.getAttribute('data-title') || (card.querySelector('h3')?.textContent.trim() ?? '');
+    const desc = card.getAttribute('data-desc') || '';
+    const samplesAttr = card.getAttribute('data-samples') || '';
+    const sampleList = samplesAttr.split(',').map((s) => s.trim()).filter(Boolean);
+
+    if (modalNumber) {
+      const numText = numEl ? `SERVICE ${numEl.textContent.trim()}` : 'SERVICE';
+      const tagText = tagEl ? ` • ${tagEl.textContent.trim().toUpperCase()}` : '';
+      modalNumber.textContent = numText + tagText;
+    }
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalDesc) modalDesc.textContent = desc;
+
+    if (modalSamples) {
+      modalSamples.innerHTML = sampleList
+        .map((src, i) => `<img src="${src}" alt="${title} sample ${i + 1}" loading="lazy">`)
+        .join('');
+    }
+
+    if (modalMail) {
+      const subject = encodeURIComponent(`Service Inquiry: ${title}`);
+      const body = encodeURIComponent(`Hello Gina's Photo & Video Services,\n\nI would like to inquire about your ${title} rates and availability.\n\nThank you!`);
+      modalMail.href = `mailto:gina.photovidservices@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    serviceModal.classList.add('is-open');
+    serviceModal.style.display = 'flex';
+    serviceModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeServiceModal() {
+    if (!serviceModal) return;
+    serviceModal.classList.remove('is-open');
+    serviceModal.style.display = 'none';
+    serviceModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => openServiceModal(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openServiceModal(card);
+      }
+    });
+  });
+
+  closeTriggers.forEach((el) => el.addEventListener('click', closeServiceModal));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && serviceModal && serviceModal.classList.contains('is-open')) {
+      closeServiceModal();
+    }
+  });
+}
 
   /* ================= 6. GALLERY PAGE: FILTER, VIEW TOGGLE & LIGHTBOX ================= */
   const galleryGrid = document.getElementById('galleryGrid');
