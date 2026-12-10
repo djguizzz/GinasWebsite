@@ -347,6 +347,8 @@ if (serviceGrid) {
 
   function openServiceModal(card) {
     if (!card || !serviceModal) return;
+    serviceModal.dataset.returnFocus = 'service-card';
+    card.dataset.modalTrigger = 'true';
 
     const numEl = card.querySelector('.service-number');
     const tagEl = card.querySelector('.service-tag');
@@ -379,14 +381,21 @@ if (serviceGrid) {
     serviceModal.style.display = 'flex';
     serviceModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    const closeButton = serviceModal.querySelector('.modal-close-btn');
+    if (closeButton) closeButton.focus();
   }
 
   function closeServiceModal() {
     if (!serviceModal) return;
+    const trigger = serviceGrid.querySelector('.service-card[data-modal-trigger="true"]');
     serviceModal.classList.remove('is-open');
     serviceModal.style.display = 'none';
     serviceModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (trigger) {
+      trigger.removeAttribute('data-modal-trigger');
+      trigger.focus();
+    }
   }
 
   cards.forEach((card) => {
@@ -487,20 +496,28 @@ if (serviceGrid) {
     function openLightbox(item) {
       visibleItems = galleryItems.filter((el) => !el.classList.contains('is-hidden'));
       const idx = visibleItems.indexOf(item);
+      galleryItems.forEach((el) => el.removeAttribute('data-lightbox-trigger'));
+      item.setAttribute('data-lightbox-trigger', 'true');
       showLightboxImage(idx >= 0 ? idx : 0);
 
       galleryLightbox.classList.add('is-open');
       galleryLightbox.style.display = 'flex';
       galleryLightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      if (lbClose) lbClose.focus();
     }
 
     function closeLightbox() {
       if (!galleryLightbox) return;
+      const trigger = galleryGrid.querySelector('.gallery-item[data-lightbox-trigger="true"]');
       galleryLightbox.classList.remove('is-open');
       galleryLightbox.style.display = 'none';
       galleryLightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (trigger) {
+        trigger.removeAttribute('data-lightbox-trigger');
+        trigger.focus();
+      }
     }
 
     galleryItems.forEach((item) => {
